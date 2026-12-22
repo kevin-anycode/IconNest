@@ -1,0 +1,19 @@
+# Build outputs
+src-tauri/target/
+src-tauri/target-rust192/
+src-tauri/gen/
+node_modules/
+dist/
+
+# Local tooling, backups, and scratch artifacts
+.toolchain/
+backups/
+artifacts/
+
+# Old unused preview asset
+docs/assets/readme-preview.webp
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

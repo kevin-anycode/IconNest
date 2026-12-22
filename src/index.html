@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>图标归巢</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="ambient ambient-c"></div>
+  <div class="noise"></div>
+
+  <div class="app-shell">
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="title-brand" data-tauri-drag-region>
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-copy">
+          <strong>图标归巢</strong>
+          <span>ICONNEST</span>
+        </div>
+      </div>
+
+      <div class="command-center">
+        <label class="search-box" for="search-input">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜索应用、文件或文件夹">
+          <button id="search-clear" class="search-clear" type="button" title="清空搜索" aria-label="清空搜索">
+            <svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"></path></svg>
+          </button>
+          <kbd>Ctrl K</kbd>
+        </label>
+      </div>
+
+      <div class="window-actions">
+        <button id="quick-refresh" class="icon-button title-action" type="button" title="重新扫描桌面">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.35 5.65"></path><path d="M20 4v7h-7"></path></svg>
+        </button>
+        <button id="minimize-button" class="window-button" type="button" title="最小化" aria-label="最小化">
+          <svg viewBox="0 0 24 24"><path d="M6 12h12"></path></svg>
+        </button>
+        <button id="hide-button" class="window-button close" type="button" title="隐藏到系统托盘" aria-label="隐藏到系统托盘">
+          <svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-scroll">
+          <nav class="nav-stack" aria-label="桌面视图">
+            <button class="nav-item active" type="button" data-view="all">
+              <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"></rect><rect x="14" y="4" width="6" height="6" rx="1.5"></rect><rect x="4" y="14" width="6" height="6" rx="1.5"></rect><rect x="14" y="14" width="6" height="6" rx="1.5"></rect></svg></span>
+              <span>全部图标</span>
+              <span class="nav-count" id="all-count">0</span>
+            </button>
+            <button class="nav-item" type="button" data-view="recent">
+              <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.34-5.66"></path><path d="M4 4v6h6"></path><path d="M12 8v4l2.5 1.6"></path></svg></span>
+              <span>最近使用</span>
+              <span class="nav-count" id="recent-count">0</span>
+            </button>
+            <button class="nav-item" type="button" data-view="unassigned">
+              <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4.5 7.5h6l2-2h7v13h-15z"></path><path d="M9 13h6"></path></svg></span>
+              <span>尚未归类</span>
+              <span class="nav-count alert" id="unassigned-count">0</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-section-head">
+            <span>智能文件夹</span>
+            <button id="new-folder-button" type="button" title="新建智能文件夹" aria-label="新建智能文件夹">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+            </button>
+          </div>
+          <nav id="category-nav" class="nav-stack category-nav" aria-label="智能文件夹"></nav>
+
+          <button id="tray-hint" class="tray-hint" type="button">
+            <span class="hotkey-orbit">
+              <svg viewBox="0 0 24 24"><path d="M5 16.5V8.2A2.2 2.2 0 0 1 7.2 6h9.6A2.2 2.2 0 0 1 19 8.2v8.3"></path><path d="M3.5 16.5h17v2.2a1.3 1.3 0 0 1-1.3 1.3H4.8a1.3 1.3 0 0 1-1.3-1.3z"></path><path d="M7.5 10h.01M10.5 10h.01M13.5 10h.01M16.5 10h.01M8 13h8"></path></svg>
+            </span>
+            <span><b>随时呼出</b><small>Ctrl + Shift + Space</small></span>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="open-desktop-button" class="footer-button" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"></path><path d="M9.5 18.5h5M12 14v4.5"></path></svg>
+            <span>打开真实桌面</span>
+          </button>
+          <button id="settings-button" class="footer-button" type="button">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.1l2-1.55-2-3.46-2.35.95a7 7 0 0 0-1.9-1.1L14.3 3h-4.6l-.35 2.73a7 7 0 0 0-1.9 1.1l-2.35-.95-2 3.46 2 1.55A7 7 0 0 0 5 12c0 .37.04.74.1 1.1l-2 1.55 2 3.46 2.35-.95a7 7 0 0 0 1.9 1.1l.35 2.74h4.6l.35-2.73a7 7 0 0 0 1.9-1.1l2.35.95 2-3.46-2-1.55c.06-.36.1-.73.1-1.1Z"></path></svg>
+            <span>偏好设置</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-area" id="main-scroll">
+        <div class="main-content">
+          <section class="hero" id="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="status-dot"></span><span id="eyebrow-text">桌面正在归位</span></div>
+              <h1 id="hero-title">桌面很乱，<span>找东西不该很难。</span></h1>
+              <p id="hero-subtitle">正在读取桌面图标，并为你建立第一组智能文件夹。</p>
+              <div class="hero-actions">
+                <button id="smart-organize" class="primary-button" type="button">
+                  <svg viewBox="0 0 24 24"><path d="m12 3 1.15 4.1L17 8.5l-3.85 1.4L12 14l-1.15-4.1L7 8.5l3.85-1.4z"></path><path d="m18.5 14 .65 2.35L21.5 17l-2.35.65L18.5 20l-.65-2.35L15.5 17l2.35-.65z"></path><path d="m6 13 .65 2.35L9 16l-2.35.65L6 19l-.65-2.35L3 16l2.35-.65z"></path></svg>
+                  <span>智能整理</span>
+                </button>
+                <button id="scan-button" class="secondary-button" type="button">
+                  <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.35 5.65"></path><path d="M20 4v7h-7"></path></svg>
+                  <span>刷新桌面</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orbit-glow"></div>
+              <div class="hero-folder folder-back">
+                <span class="mini-app blue"></span><span class="mini-app warm"></span><span class="mini-app mint"></span>
+              </div>
+              <div class="hero-folder folder-mid">
+                <span class="mini-app pink"></span><span class="mini-app violet"></span><span class="mini-app blue"></span><span class="mini-app mint"></span>
+              </div>
+              <div class="hero-folder folder-front">
+                <span class="mini-app violet"></span><span class="mini-app blue"></span><span class="mini-app orange"></span><span class="mini-app mint"></span><span class="mini-app pink"></span><span class="mini-app slate"></span>
+                <b>18</b>
+              </div>
+              <span class="floating-chip chip-one">工作</span>
+              <span class="floating-chip chip-two">一键找到</span>
+            </div>
+          </section>
+
+          <section class="stat-strip" aria-label="桌面概览">
+            <div class="stat-card">
+              <span class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"></path><path d="M8 9h8M8 13h5"></path></svg></span>
+              <div><strong id="stat-items">—</strong><span>桌面图标</span></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon mint"><svg viewBox="0 0 24 24"><path d="M4 7h6l2-2h8v14H4z"></path></svg></span>
+              <div><strong id="stat-folders">—</strong><span>智能文件夹</span></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 7v10L12 21l7.5-4V7z"></path><path d="m4.5 7 7.5 4 7.5-4M12 11v10"></path></svg></span>
+              <div><strong id="stat-saved">—</strong><span>已归位</span></div>
+            </div>
+            <div class="tidy-progress">
+              <div class="progress-copy"><span>桌面清爽度</span><strong id="tidy-percent">0%</strong></div>
+              <div class="progress-track"><span id="tidy-bar"></span></div>
+              <small id="tidy-note">扫描完成后生成整理建议</small>
+            </div>
+          </section>
+
+          <div id="content-area" aria-live="polite">
+            <section class="section-heading">
+              <div>
+                <span class="section-kicker">SMART GROUPS</span>
+                <h2>智能文件夹</h2>
+              </div>
+            </section>
+            <div class="folder-grid skeleton-grid">
+              <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="bulk-bar" class="bulk-bar" hidden>
+    <div class="bulk-summary"><span id="bulk-count">已选择 0 个</span><small>拖动任意已选图标到文件夹即可批量归位</small></div>
+    <div class="bulk-actions">
+      <div class="bulk-select-wrap">
+        <select id="bulk-category-select" aria-label="选择目标智能文件夹"></select>
+        <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"></path></svg>
+      </div>
+      <button id="bulk-move" type="button" class="primary-button small">移到文件夹</button>
+      <button id="bulk-clear" type="button" class="ghost-button small">取消</button>
+    </div>
+  </div>
+
+  <div id="context-menu" class="context-menu" hidden role="menu"></div>
+
+  <div id="modal-layer" class="modal-layer" hidden>
+    <div id="folder-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
+      <div class="modal-head">
+        <div><span class="section-kicker">SMART FOLDER</span><h2 id="folder-modal-title">新建智能文件夹</h2></div>
+        <button class="icon-button modal-close" type="button" data-close-modal aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"></path></svg></button>
+      </div>
+      <form id="folder-form">
+        <input id="folder-id" type="hidden">
+        <label class="field-label" for="folder-name">文件夹名称</label>
+        <input id="folder-name" class="text-field" maxlength="18" placeholder="例如：客户项目" required>
+        <div class="form-row">
+          <div class="form-group">
+            <span class="field-label">标识</span>
+            <div id="emoji-options" class="emoji-options">
+              <button type="button" data-emoji="📁" class="selected">📁</button>
+              <button type="button" data-emoji="💼">💼</button>
+              <button type="button" data-emoji="📄">📄</button>
+              <button type="button" data-emoji="🎨">🎨</button>
+              <button type="button" data-emoji="🎮">🎮</button>
+              <button type="button" data-emoji="⚙️">⚙️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <span class="field-label">色彩</span>
+            <div id="color-options" class="color-options">
+              <button type="button" data-color="#6F9CFF" style="--swatch:#6F9CFF" class="selected" aria-label="蓝色"></button>
+              <button type="button" data-color="#FFB45E" style="--swatch:#FFB45E" aria-label="橙色"></button>
+              <button type="button" data-color="#55D6BE" style="--swatch:#55D6BE" aria-label="绿色"></button>
+              <button type="button" data-color="#FF7FA5" style="--swatch:#FF7FA5" aria-label="粉色"></button>
+              <button type="button" data-color="#9B8CFF" style="--swatch:#9B8CFF" aria-label="紫色"></button>
+              <button type="button" data-color="#93A1B8" style="--swatch:#93A1B8" aria-label="灰色"></button>
+            </div>
+          </div>
+        </div>
+        <div class="folder-preview-line">
+          <span>预览</span>
+          <div id="folder-live-preview" class="folder-live-preview"><i>📁</i><b>新文件夹</b></div>
+        </div>
+        <div class="modal-actions">
+          <button id="delete-folder-button" class="danger-ghost" type="button" hidden>删除文件夹</button>
+          <span class="modal-spacer"></span>
+          <button class="ghost-button" type="button" data-close-modal>取消</button>
+          <button class="primary-button" type="submit"><span id="folder-submit-label">创建文件夹</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div id="settings-modal" class="modal settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head">
+        <div><span class="section-kicker">PREFERENCES</span><h2 id="settings-title">偏好设置</h2></div>
+        <button class="icon-button modal-close" type="button" data-close-modal aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"></path></svg></button>
+      </div>
+      <div class="settings-list">
+        <label class="setting-row">
+          <span><b>显示图标名称</b><small>关闭后只显示图标，信息密度更高</small></span>
+          <input id="pref-show-labels" class="switch-input" type="checkbox">
+          <i class="switch"></i>
+        </label>
+        <label class="setting-row">
+          <span><b>紧凑模式</b><small>缩小图标网格间距，一屏看到更多内容</small></span>
+          <input id="pref-compact" class="switch-input" type="checkbox">
+          <i class="switch"></i>
+        </label>
+        <label class="setting-row">
+          <span><b>保持窗口置顶</b><small>用快捷键呼出时像一个随手可用的桌面启动台</small></span>
+          <input id="pref-on-top" class="switch-input" type="checkbox">
+          <i class="switch"></i>
+        </label>
+        <label class="setting-row">
+          <span><b>开机自动启动</b><small>启动后安静驻留托盘，不打断开机流程</small></span>
+          <input id="pref-autostart" class="switch-input" type="checkbox">
+          <i class="switch"></i>
+        </label>
+        <label class="setting-row">
+          <span><b>减少动态效果</b><small>关闭卡片入场、悬浮和弹窗过渡</small></span>
+          <input id="pref-reduce-motion" class="switch-input" type="checkbox">
+          <i class="switch"></i>
+        </label>
+      </div>
+      <div class="shortcut-card">
+        <span><b>全局快捷呼出</b><small>无论正在做什么，都能快速打开图标归巢</small></span>
+        <kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>Space</kbd>
+      </div>
+      <button id="open-data-button" class="data-folder-button" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 7h6l2-2h8v14H4z"></path></svg>
+        打开配置与图标缓存目录
+      </button>
+      <div class="modal-actions">
+        <span class="version-label" id="version-label">IconNest</span>
+        <span class="modal-spacer"></span>
+        <button class="ghost-button" type="button" data-close-modal>取消</button>
+        <button id="save-settings" class="primary-button" type="button">保存设置</button>
+      </div>
+    </div>
+
+    <div id="confirm-modal" class="modal confirm-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="confirm-icon"><svg viewBox="0 0 24 24"><path d="M12 8v5"></path><path d="M12 17h.01"></path><path d="M10.3 3.8 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"></path></svg></div>
+      <h2 id="confirm-title">确认操作</h2>
+      <p id="confirm-message"></p>
+      <div class="modal-actions centered">
+        <button id="confirm-cancel" class="ghost-button" type="button">取消</button>
+        <button id="confirm-accept" class="primary-button danger-button" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

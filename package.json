@@ -1,0 +1,13 @@
+{
+  "name": "iconnest-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Rust + Tauri desktop icon organizer for Windows",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>图标归巢 · 桌面分类卡片</title>
+  <link rel="stylesheet" href="./desktop.css">
+</head>
+<body class="desktop-body">
+  <main class="cards-canvas" id="cards-canvas" aria-label="桌面分类卡片"></main>
+
+  <section class="empty-widget region-item" id="empty-state" hidden>
+    <div class="empty-orbit"><span></span><span></span><span></span></div>
+    <div>
+      <small>ICONNEST DESKTOP</small>
+      <h2>让图标归巢</h2>
+      <p>在桌面空白处右键，新建第一张分类卡片。</p>
+      <button id="empty-add" type="button">新建分类卡片</button>
+    </div>
+  </section>
+
+  <div id="card-context" class="desktop-context region-item" hidden role="menu"></div>
+
+  <div id="delete-layer" class="overlay-layer confirm-layer region-item" hidden>
+    <section class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-description">
+      <span class="section-kicker">DELETE DESKTOP CARD</span>
+      <h2 id="delete-title">删除这张卡片？</h2>
+      <p id="delete-description">「<strong id="delete-card-name"></strong>」里的桌面图标会重新显示。不会删除、移动或改名任何文件。</p>
+      <footer class="confirm-actions">
+        <button class="ghost-button" id="cancel-delete" type="button">取消</button>
+        <button class="danger-button" id="confirm-delete" type="button">删除卡片</button>
+      </footer>
+    </section>
+  </div>
+
+  <div id="editor-layer" class="overlay-layer" hidden>
+    <section class="editor-card" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <header class="editor-head">
+        <div><span class="section-kicker">NEW DESKTOP CARD</span><h2 id="editor-title">新建分类卡片</h2></div>
+        <button class="close-button" type="button" data-close-editor aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"></path></svg></button>
+      </header>
+      <form id="editor-form">
+        <label class="field-label" for="card-name">卡片名称</label>
+        <div class="name-field">
+          <span id="name-preview-icon">📁</span>
+          <input id="card-name" maxlength="18" autocomplete="off" placeholder="例如：今天要处理" required>
+        </div>
+        <div class="choice-block">
+          <span class="field-label">选择图标</span>
+          <div class="emoji-options" id="emoji-options">
+            <button type="button" data-emoji="💼">💼</button><button type="button" data-emoji="📄">📄</button><button type="button" data-emoji="🧰">🧰</button><button type="button" data-emoji="🎨">🎨</button><button type="button" data-emoji="🎮">🎮</button><button type="button" data-emoji="📦">📦</button><button type="button" data-emoji="📁">📁</button><button type="button" data-emoji="⭐">⭐</button>
+          </div>
+        </div>
+        <div class="choice-block">
+          <span class="field-label">玻璃色调</span>
+          <div class="color-options" id="color-options">
+            <button type="button" data-color="#6F9CFF" style="--swatch:#6F9CFF" aria-label="蓝色"></button><button type="button" data-color="#FFB45E" style="--swatch:#FFB45E" aria-label="橙色"></button><button type="button" data-color="#55D6BE" style="--swatch:#55D6BE" aria-label="绿色"></button><button type="button" data-color="#FF7FA5" style="--swatch:#FF7FA5" aria-label="粉色"></button><button type="button" data-color="#9B8CFF" style="--swatch:#9B8CFF" aria-label="紫色"></button><button type="button" data-color="#93A1B8" style="--swatch:#93A1B8" aria-label="灰色"></button>
+          </div>
+        </div>
+        <div class="card-preview" id="card-preview">
+          <span class="preview-icon" id="preview-icon">📁</span>
+          <div><small>DESKTOP CARD</small><strong id="preview-name">新分类卡片</strong></div>
+          <span class="preview-orb"></span>
+        </div>
+        <footer class="editor-actions">
+          <button class="delete-button" id="delete-card" type="button" hidden>删除卡片</button>
+          <span></span>
+          <button class="ghost-button" type="button" data-close-editor>取消</button>
+          <button class="primary-button" id="save-card" type="submit">创建卡片</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <div id="detail-layer" class="overlay-layer detail-layer" hidden>
+    <section class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <header class="detail-head">
+        <div class="detail-title-wrap">
+          <span class="detail-emoji" id="detail-emoji">📁</span>
+          <div><span class="section-kicker">SMART CATEGORY</span><h2 id="detail-title">分类</h2><p id="detail-subtitle"></p></div>
+        </div>
+        <button class="close-button" id="close-detail" type="button" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"></path></svg></button>
+      </header>
+      <div class="detail-tools">
+        <span id="detail-count">0 个图标</span>
+        <button type="button" id="detail-open-app">在完整管理中查看</button>
+      </div>
+      <div class="detail-grid" id="detail-grid"></div>
+    </section>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="./desktop.js"></script>
+</body>
+</html>

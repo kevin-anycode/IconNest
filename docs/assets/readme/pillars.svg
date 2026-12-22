@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="252" viewBox="0 0 1200 252" role="img" aria-labelledby="pillars-title pillars-desc">
+  <title id="pillars-title">小巧、便捷、高效三大核心特性</title>
+  <desc id="pillars-desc">展示图标归巢的三项核心优势：约 4.6 MB 轻量安装包、拖进卡片即可分类且原文件留原处、Ctrl+K 全局搜索双击直达。</desc>
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1428"/>
+      <stop offset="1" stop-color="#0e2238"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="252" rx="22" fill="url(#pbg)" stroke="#a6c4ff" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Column 1: 小巧 -->
+  <g transform="translate(48 40)">
+    <rect x="0" y="0" width="336" height="172" rx="18" fill="#132240" stroke="#5ce6c8" stroke-opacity="0.28" stroke-width="1.4"/>
+    <rect x="24" y="24" width="66" height="30" rx="15" fill="#5ce6c8" fill-opacity="0.14"/>
+    <text x="57" y="45" text-anchor="middle" fill="#5ce6c8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="18" font-weight="700">小巧</text>
+    <text x="24" y="102" fill="#f7f9ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="40" font-weight="750">约 4.6 MB</text>
+    <text x="24" y="138" fill="#b7cae8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="20">Rust + Tauri 2 · 复用 WebView2</text>
+  </g>
+
+  <!-- Column 2: 便捷 -->
+  <g transform="translate(432 40)">
+    <rect x="0" y="0" width="336" height="172" rx="18" fill="#132240" stroke="#6f9cff" stroke-opacity="0.30" stroke-width="1.4"/>
+    <rect x="24" y="24" width="66" height="30" rx="15" fill="#6f9cff" fill-opacity="0.16"/>
+    <text x="57" y="45" text-anchor="middle" fill="#9ec1ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="18" font-weight="700">便捷</text>
+    <text x="24" y="102" fill="#f7f9ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="34" font-weight="750">拖进卡片即归类</text>
+    <text x="24" y="138" fill="#b7cae8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="20">原文件留原处 · 退出恢复桌面</text>
+  </g>
+
+  <!-- Column 3: 高效 -->
+  <g transform="translate(816 40)">
+    <rect x="0" y="0" width="336" height="172" rx="18" fill="#132240" stroke="#ffb45e" stroke-opacity="0.30" stroke-width="1.4"/>
+    <rect x="24" y="24" width="66" height="30" rx="15" fill="#ffb45e" fill-opacity="0.15"/>
+    <text x="57" y="45" text-anchor="middle" fill="#ffc982" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="18" font-weight="700">高效</text>
+    <text x="24" y="102" fill="#f7f9ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="34" font-weight="750">Ctrl + K 秒搜直达</text>
+    <text x="24" y="138" fill="#b7cae8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="20">全局热键唤起 · 双击直接打开</text>
+  </g>
+</svg>

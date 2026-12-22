@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" role="img" aria-labelledby="s2-title s2-desc">
+  <title id="s2-title">02 快速上手与本地安全</title>
+  <desc id="s2-desc">三步安装上手、常用操作速查与本机数据安全说明。</desc>
+  <rect width="1200" height="118" rx="20" fill="#0d1930" stroke="#a6c4ff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g transform="translate(44 37)">
+    <rect x="0" y="0" width="44" height="44" rx="12" fill="#172a4a" stroke="#6f9cff" stroke-opacity="0.48" stroke-width="1.4"/>
+    <rect x="9" y="9" width="26" height="11" rx="3" fill="#5ce6c8"/>
+    <rect x="9" y="24" width="11" height="11" rx="3" fill="#6f9cff"/>
+    <rect x="24" y="24" width="11" height="11" rx="3" fill="#ffb45e"/>
+  </g>
+  <text x="112" y="48" fill="#9ec1ff" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="18" font-weight="700" letter-spacing="1.5">02 · START &amp; SAFETY</text>
+  <text x="112" y="88" fill="#f7f9ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="36" font-weight="700">三步开始整理，文件和数据都留在你本机</text>
+</svg>

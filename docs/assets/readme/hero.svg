@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">图标归巢 IconNest — 小巧、便捷、高效的 Windows 桌面整理工具</title>
+  <desc id="hero-desc">左侧展示品牌标识、核心价值与约 4.6 MB 等关键指标；右侧以四张磨砂圆角桌面分类卡片示意拖放归类与快速查找。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#091224"/>
+      <stop offset="0.58" stop-color="#0d1c3a"/>
+      <stop offset="1" stop-color="#0d2a3d"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0.16" cy="0.18" r="0.62">
+      <stop offset="0" stop-color="#4e86ff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#4e86ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMint" cx="0.88" cy="0.82" r="0.58">
+      <stop offset="0" stop-color="#5ce6c8" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#5ce6c8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22355a" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#14223d" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardMint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a4a57" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#133341" stop-opacity="0.90"/>
+    </linearGradient>
+    <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6f9cff"/>
+      <stop offset="1" stop-color="#5ce6c8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="330" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="330" rx="26" fill="url(#glowBlue)"/>
+  <rect width="1200" height="330" rx="26" fill="url(#glowMint)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="328.5" rx="25.5" fill="none" stroke="#a6c4ff" stroke-opacity="0.20" stroke-width="1.5"/>
+
+  <!-- Left: Brand + Copy -->
+  <g id="title-block" transform="translate(60 44)">
+    <!-- Native 2x2 nest mark -->
+    <rect x="0" y="2" width="44" height="44" rx="13" fill="#1b2c4e" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1.4"/>
+    <rect x="9" y="11" width="11" height="11" rx="3.2" fill="#6f9cff"/>
+    <rect x="24" y="11" width="11" height="11" rx="3.2" fill="#ffb45e"/>
+    <rect x="9" y="26" width="11" height="11" rx="3.2" fill="#5ce6c8"/>
+    <rect x="24" y="26" width="11" height="11" rx="3.2" fill="#ff7fa5"/>
+
+    <text x="58" y="23" fill="#9ec1ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2">ICONNEST · WINDOWS 10 / 11</text>
+    <text x="58" y="42" fill="#b7cae8" fill-opacity="0.78" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace" font-size="15">RUST + TAURI 2 · WEBVIEW2</text>
+
+    <text x="0" y="122" fill="#f7f9ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="60" font-weight="750" letter-spacing="-0.5">图标归巢</text>
+    <text x="266" y="118" fill="#5ce6c8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="30" font-weight="650">小巧 · 便捷 · 高效</text>
+
+    <text x="0" y="168" fill="#dce7fa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="22.5" font-weight="450">把桌面图标收进磨砂卡片，拖放归类，Ctrl + K 秒搜直达。</text>
+
+    <!-- Key pills -->
+    <g transform="translate(0 198)">
+      <rect x="0" y="0" width="154" height="44" rx="22" fill="#5ce6c8" fill-opacity="0.14" stroke="#5ce6c8" stroke-opacity="0.52" stroke-width="1.5"/>
+      <circle cx="24" cy="22" r="5" fill="#5ce6c8"/>
+      <text x="39" y="29" fill="#5ce6c8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="20" font-weight="700">约 4.6 MB</text>
+
+      <rect x="168" y="0" width="174" height="44" rx="22" fill="#182744" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+      <text x="255" y="29" text-anchor="middle" fill="#e6efff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="20" font-weight="600">原文件留原处</text>
+
+      <rect x="356" y="0" width="194" height="44" rx="22" fill="#182744" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+      <text x="453" y="29" text-anchor="middle" fill="#e6efff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="20" font-weight="600">退出即恢复桌面</text>
+    </g>
+  </g>
+
+  <!-- Right: Native 2x2 Desktop Card Nest Proof Diagram -->
+  <g id="desktop-cards-motif" transform="translate(768 38)">
+    <!-- Card 1: 临时收纳 -->
+    <g transform="translate(0 0)">
+      <text x="86" y="18" text-anchor="middle" fill="#dce7fa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="16" font-weight="600">临时收纳</text>
+      <rect x="0" y="28" width="172" height="100" rx="20" fill="url(#cardGlass)" stroke="#a8c3ff" stroke-opacity="0.22" stroke-width="1.4"/>
+      <rect x="20" y="47" width="36" height="36" rx="10" fill="#ffb45e" fill-opacity="0.9"/>
+      <rect x="68" y="47" width="36" height="36" rx="10" fill="#6f9cff" fill-opacity="0.9"/>
+      <!-- Dashed empty slot after drag -->
+      <rect x="116" y="47" width="36" height="36" rx="10" fill="#ffffff" fill-opacity="0.06" stroke="#5ce6c8" stroke-opacity="0.5" stroke-dasharray="4 3" stroke-width="1.4"/>
+      <rect x="24" y="96" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.45"/>
+      <rect x="72" y="96" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.45"/>
+      <rect x="120" y="96" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.22"/>
+    </g>
+
+    <!-- Card 2: 设计素材 (highlighted drop target) -->
+    <g transform="translate(198 0)">
+      <text x="86" y="18" text-anchor="middle" fill="#5ce6c8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="16" font-weight="700">设计素材</text>
+      <rect x="0" y="28" width="172" height="100" rx="20" fill="url(#cardMint)" stroke="#5ce6c8" stroke-opacity="0.82" stroke-width="2.2"/>
+      <rect x="20" y="47" width="36" height="36" rx="10" fill="#ff7fa5" fill-opacity="0.92"/>
+      <rect x="68" y="47" width="36" height="36" rx="10" fill="#ffb45e" fill-opacity="0.9"/>
+      <rect x="116" y="47" width="36" height="36" rx="10" fill="#5ce6c8" fill-opacity="0.92"/>
+      <rect x="24" y="96" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.6"/>
+      <rect x="72" y="96" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.5"/>
+      <rect x="120" y="96" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.5"/>
+    </g>
+
+    <!-- Card 3: 项目文档 -->
+    <g transform="translate(0 132)">
+      <text x="86" y="18" text-anchor="middle" fill="#dce7fa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="16" font-weight="600">项目文档</text>
+      <rect x="0" y="28" width="172" height="94" rx="20" fill="url(#cardGlass)" stroke="#ffd09b" stroke-opacity="0.22" stroke-width="1.4"/>
+      <rect x="20" y="46" width="36" height="36" rx="10" fill="#ff9e64" fill-opacity="0.86"/>
+      <rect x="68" y="46" width="36" height="36" rx="10" fill="#ffb45e" fill-opacity="0.86"/>
+      <rect x="116" y="46" width="36" height="36" rx="10" fill="#9b8cff" fill-opacity="0.86"/>
+      <rect x="24" y="94" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.42"/>
+      <rect x="72" y="94" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.42"/>
+      <rect x="120" y="94" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.42"/>
+    </g>
+
+    <!-- Card 4: 常用工具 -->
+    <g transform="translate(198 132)">
+      <text x="86" y="18" text-anchor="middle" fill="#dce7fa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="16" font-weight="600">常用工具</text>
+      <rect x="0" y="28" width="172" height="94" rx="20" fill="url(#cardGlass)" stroke="#a8c3ff" stroke-opacity="0.22" stroke-width="1.4"/>
+      <rect x="20" y="46" width="36" height="36" rx="10" fill="#69a1ff" fill-opacity="0.88"/>
+      <rect x="68" y="46" width="36" height="36" rx="10" fill="#5ce6c8" fill-opacity="0.82"/>
+      <rect x="116" y="46" width="36" height="36" rx="10" fill="#d7e2f7" fill-opacity="0.82"/>
+      <rect x="24" y="94" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.42"/>
+      <rect x="72" y="94" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.42"/>
+      <rect x="120" y="94" width="28" height="6" rx="3" fill="#dce7fa" fill-opacity="0.42"/>
+    </g>
+
+    <!-- Drag arc cue from Card 1 slot to Card 2 drop target -->
+    <path d="M138 56 C164 26, 200 26, 226 52" fill="none" stroke="url(#arcGrad)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M220 52 L229 55 L226 45" fill="none" stroke="#5ce6c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
