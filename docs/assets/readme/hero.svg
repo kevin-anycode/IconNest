@@ -56,7 +56,7 @@
     <g transform="translate(0 198)">
       <rect x="0" y="0" width="154" height="44" rx="22" fill="#5ce6c8" fill-opacity="0.14" stroke="#5ce6c8" stroke-opacity="0.52" stroke-width="1.5"/>
       <circle cx="24" cy="22" r="5" fill="#5ce6c8"/>
-      <text x="39" y="29" fill="#5ce6c8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="20" font-weight="700">约 4.6 MB</text>
+      <text x="39" y="29" fill="#5ce6c8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="20" font-weight="700">约 4.7 MB</text>
 
       <rect x="168" y="0" width="174" height="44" rx="22" fill="#182744" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
       <text x="255" y="29" text-anchor="middle" fill="#e6efff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif" font-size="20" font-weight="600">原文件留原处</text>

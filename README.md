@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="./docs/assets/readme/hero.svg" width="100%" alt="图标归巢 IconNest：小巧、便捷、高效的 Windows 10/11 桌面图标整理工具，安装包约 4.6 MB，原文件留原处，退出即恢复桌面。">
+  <img src="./docs/assets/readme/hero.svg" width="100%" alt="图标归巢 IconNest：小巧、便捷、高效的 Windows 10/11 桌面图标整理工具，安装包约 4.7 MB，原文件留原处，退出即恢复桌面。">
 </p>
 
 <p align="center">
-  <a href="./docs/assets/iconnest.mp4"><strong>▶ 观看 29 秒高清演示视频（1080p 有声）</strong></a>
+  <a href="#下载安装"><strong>⬇ 下载 Windows 安装包（v0.1.0 · 4.53 MiB）</strong></a>
+  &nbsp; · &nbsp; <a href="./docs/assets/iconnest.mp4"><strong>▶ 观看 29 秒高清视频</strong></a>
   &nbsp; · &nbsp; <a href="#整理前后对比">整理前后对比</a>
   &nbsp; · &nbsp; <a href="#快速上手">快速上手</a>
-  &nbsp; · &nbsp; <a href="#常用操作速查">操作速查</a>
   &nbsp; · &nbsp; <a href="./docs/USAGE.md">完整使用说明</a>
 </p>
 
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/readme/pillars.svg" width="100%" alt="三大特性：小巧（约 4.6 MB 安装包，Rust + Tauri 2 复用 WebView2）、便捷（拖进卡片即归类，原文件留原处）、高效（Ctrl + K 全局热键秒搜直达）。">
+  <img src="./docs/assets/readme/pillars.svg" width="100%" alt="三大特性：小巧（约 4.7 MB 安装包，Rust + Tauri 2 复用 WebView2）、便捷（拖进卡片即归类，原文件留原处）、高效（Ctrl + K 全局热键秒搜直达）。">
 </p>
 
 ## 整理前后对比
@@ -70,9 +70,22 @@
   <img src="./docs/assets/readme/section-start.svg" width="100%" alt="02 快速上手与本地安全：三步开始整理，文件和数据都留在你本机。">
 </p>
 
+## 下载安装
+
+适用于 **Windows 10 / 11（x64）**，复用系统自带的 WebView2 运行时，**无需额外安装依赖**。
+
+| 下载渠道 | 直链下载 | 适合场景 |
+| --- | --- | --- |
+| **Gitee（推荐）** | [图标归巢_0.1.0_x64-setup.exe](https://gitee.com/kevin-anycode/icon-nest/raw/main/releases/v0.1.0/%E5%9B%BE%E6%A0%87%E5%BD%92%E5%B7%A2_0.1.0_x64-setup.exe) | 国内网络直连更快 |
+| **GitHub** | [图标归巢_0.1.0_x64-setup.exe](https://github.com/kevin-anycode/IconNest/raw/main/releases/v0.1.0/%E5%9B%BE%E6%A0%87%E5%BD%92%E5%B7%A2_0.1.0_x64-setup.exe) | 海外或习惯用 GitHub |
+| **仓库内路径** | [`./releases/v0.1.0/图标归巢_0.1.0_x64-setup.exe`](./releases/v0.1.0/图标归巢_0.1.0_x64-setup.exe) | 浏览文件直接下载（含 [`SHA256SUMS.txt`](./releases/v0.1.0/SHA256SUMS.txt)） |
+
+- **版本**：`v0.1.0`　·　**大小**：`4,750,189` 字节（`4.53 MiB` / 约 `4.7 MB`）
+- **SHA-256**：`0B3EBF60BA3A4C82D4F6CFE296851657AB02A81D4E10A9A27BFD9D5990E67FB0`
+
 ## 快速上手
 
-1. **安装（约 4.6 MB）**　运行 `图标归巢_0.1.0_x64-setup.exe`（Windows 10 / 11 x64，复用系统 WebView2）。首次启动自动扫描个人桌面和公共桌面，生成分类卡片。
+1. **安装（约 4.7 MB）**　下载并运行上方 `图标归巢_0.1.0_x64-setup.exe`（Windows 10 / 11 x64，复用系统 WebView2）。首次启动自动扫描个人桌面和公共桌面，生成分类卡片。
 2. **拖入归类**　选中一个或多个桌面图标，拖到卡片上，边框亮起后松手；跨卡片拖动即可换组。
 3. **随时打开**　双击卡片里的图标即可打开文件或应用；卡片位置与大小会自动保存。
 
